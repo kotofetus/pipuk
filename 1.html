@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>МЯУ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* чтобы текст на кнопке не выделялся */
+        }
+
+        body {
+            background: black;  /* фон для полос, если GIF не покрывает весь экран */
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* GIF заполняет экран, но целиком вписывается в окно (без обрезки) */
+        .fullscreen-gif {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;   /* именно «вписать» — картинка не обрезается, видна полностью */
+            display: block;
+            z-index: 1;
+            pointer-events: none;  /* клики проходят сквозь картинку к кнопке */
+        }
+
+        /* Кнопка — только «МЯУ» */
+        .meow-button {
+            position: fixed;
+            bottom: 7%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            border-radius: 60px;
+            padding: 14px 32px;
+            font-size: 2rem;
+            font-weight: bold;
+            font-family: system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+            cursor: pointer;
+            transition: 0.08s linear;
+            letter-spacing: 2px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            outline: none;
+        }
+
+        .meow-button:active {
+            transform: translateX(-50%) scale(0.96);
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        @media (hover: hover) {
+            .meow-button:hover {
+                background: rgba(0, 0, 0, 0.85);
+                border-color: rgba(255, 255, 255, 0.9);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Картинка масштабируется под размер окна, но не обрезается -->
+    <img class="fullscreen-gif" src="1.gif" alt="">
+
+    <!-- Единственная кнопка -->
+    <button class="meow-button" id="meowButton">МЯУ</button>
+
+    <script>
+        (function() {
+            const button = document.getElementById('meowButton');
+
+            const playSound = () => {
+                try {
+                    const audio = new Audio('1.mp3');
+                    // тихо игнорируем ошибки (файл не найден и т.п.) – без лишнего текста
+                    audio.addEventListener('error', () => {});
+                    const promise = audio.play();
+                    if (promise !== undefined) {
+                        promise.catch(() => {});
+                    }
+                } catch(e) {
+                    // абсолютно ничего не показываем пользователю
+                }
+            };
+
+            if (button) {
+                button.addEventListener('click', playSound);
+                // для мгновенной реакции на тач-устройствах
+                button.addEventListener('touchstart', playSound);
+            }
+        })();
+    </script>
+</body>
+</html>
